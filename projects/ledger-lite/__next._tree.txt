@@ -1,5 +1,5 @@
-:HL["/portofollio-23/_next/static/chunks/2nj-2-t5vq-8w.css","style"]
+:HL["/portofollio-23/_next/static/chunks/11k8yetk95u22.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ledger-lite","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"sDR2-zgBfR1Dq4KZu_hcn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Tw8FT8YMXmqPPJ3ly4-6E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
