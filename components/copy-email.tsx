@@ -22,7 +22,7 @@ export function CopyEmail({ email }: { email: string }) {
       onClick={copy}
       className="group flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-2.5 text-sm text-muted transition hover:border-accent/60 hover:text-ink"
     >
-      <span className="font-mono text-xs">{copied ? "Copied!" : email}</span>
+      <span className="font-mono text-xs">{copied ? "تم النسخ!" : email}</span>
       {copied ? (
         <Check className="size-4 text-accent" />
       ) : (

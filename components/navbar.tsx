@@ -7,10 +7,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowUpRight } from "@/components/icons";
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#work", label: "الأعمال" },
+  { href: "/#about", label: "نبذة عني" },
+  { href: "/#experience", label: "الخبرة" },
+  { href: "/#contact", label: "تواصل" },
 ];
 
 export function Navbar() {
@@ -19,7 +19,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
       <nav
-        aria-label="Main navigation"
+        aria-label="التنقل الرئيسي"
         className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
       >
         <Link
@@ -56,12 +56,12 @@ export function Navbar() {
             href={`mailto:${profile.email}`}
             className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:bg-accent hover:text-accent-ink sm:flex"
           >
-            Let&apos;s talk
+            لنتحدث
             <ArrowUpRight className="size-3.5" />
           </a>
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label="فتح أو إغلاق القائمة"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
             className="flex size-9 items-center justify-center rounded-full border border-line text-ink md:hidden"
@@ -99,7 +99,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="mt-2 flex items-center justify-between rounded-xl bg-accent px-3 py-3 text-sm font-medium text-accent-ink"
             >
-              Let&apos;s talk
+              لنتحدث
               <ArrowUpRight className="size-4" />
             </a>
           </div>

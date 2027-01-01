@@ -34,7 +34,8 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ar"
+      dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >

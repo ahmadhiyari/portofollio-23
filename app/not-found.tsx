@@ -8,18 +8,17 @@ export default function NotFound() {
         404
       </p>
       <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-        This page went missing.
+        هذه الصفحة غير موجودة.
       </h1>
       <p className="mt-3 max-w-md text-sm text-muted">
-        The project or page you&apos;re looking for doesn&apos;t exist — or it moved
-        somewhere better.
+        الصفحة أو المشروع الذي تبحث عنه غير موجود، أو ربما انتقل إلى مكان آخر.
       </p>
       <Link
         href="/"
         className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
       >
-        <ArrowLeft className="size-4 transition group-hover:-translate-x-0.5" />
-        Back home
+        <ArrowLeft className="size-4 scale-x-[-1] transition group-hover:translate-x-0.5" />
+        العودة إلى الصفحة الرئيسية
       </Link>
     </main>
   );

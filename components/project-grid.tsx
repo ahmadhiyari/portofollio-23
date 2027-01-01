@@ -4,19 +4,19 @@ import { useState } from "react";
 import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
 import { ProjectCard } from "@/components/project-card";
 
-type Filter = "All" | ProjectCategory;
+type Filter = "الكل" | ProjectCategory;
 
 export function ProjectGrid() {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<Filter>("الكل");
 
   const visible =
-    filter === "All"
+    filter === "الكل"
       ? projects
       : projects.filter((project) => project.category === filter);
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="تصفية المشاريع">
         {projectCategories.map((category) => {
           const active = filter === category;
           return (
@@ -32,8 +32,8 @@ export function ProjectGrid() {
               }`}
             >
               {category}
-              <span className="ml-2 font-mono text-[10px] opacity-60">
-                {category === "All"
+              <span className="ms-2 font-mono text-[10px] opacity-60">
+                {category === "الكل"
                   ? projects.length
                   : projects.filter((project) => project.category === category)
                       .length}
@@ -55,7 +55,7 @@ export function ProjectGrid() {
 
       {visible.length === 0 ? (
         <p className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center text-sm text-muted">
-          No projects in this category yet.
+          لا توجد مشاريع في هذا التصنيف حاليًا.
         </p>
       ) : null}
     </div>
