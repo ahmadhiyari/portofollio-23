@@ -4,28 +4,28 @@
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
-  name: "أحمد",
-  initials: "أ",
-  role: "مطوّر ويب شامل",
-  headline: "أطوّر منتجات ويب سريعة ومدروسة.",
-  location: "عن بُعد · متاح للعمل من أي مكان",
+  name: "Ahmed",
+  initials: "A",
+  role: "Full-Stack Developer",
+  headline: "I build fast, thoughtful products for the web.",
+  location: "Remote · Available worldwide",
   email: "ahmed@example.com",
-  availability: "متاح لفرص جديدة",
+  availability: "Open to new opportunities",
   resumeUrl: "/resume.pdf",
 
   intro:
-    "أنا مطوّر ويب شامل أحوّل الأفكار المعقدة إلى منتجات واضحة وموثوقة. أهتم بالتفاصيل، من تصميم قاعدة البيانات حتى آخر بكسل، وأحب إطلاق منتجات يستمتع الناس باستخدامها.",
+    "I'm a full-stack developer who turns complex ideas into clean, reliable products. I care about the details — from database schema to the last pixel — and I love shipping things people actually enjoy using.",
 
   about: [
-    "على مدى السنوات الماضية، طوّرت لوحات تحكم وأسواقًا إلكترونية وتطبيقات جوّال وأدوات للذكاء الاصطناعي. أعمل على دورة التطوير كاملةً: من البحث والتصميم إلى الواجهات وواجهات API والنشر، وما بينها.",
-    "حين لا أكتب الشيفرات، أقرأ غالبًا عن تصميم المنتجات، أو أجرّب أدوات جديدة، أو أختبر مشاريعي الجانبية بدافع التعلّم.",
+    "Over the past few years I've built dashboards, marketplaces, mobile apps and AI tools. I work end-to-end: research, design, frontend, APIs, deployment and everything in between.",
+    "When I'm not coding, I'm usually reading about product design, experimenting with new tooling, or breaking my own side projects in the name of learning.",
   ],
 
   stats: [
-    { value: "5+", label: "سنوات من التطوير" },
-    { value: "24", label: "مشروعًا أُنجز" },
-    { value: "14", label: "عميلًا سعيدًا" },
-    { value: "3", label: "قارات وصل إليها عملي" },
+    { value: "5+", label: "Years building" },
+    { value: "24", label: "Projects shipped" },
+    { value: "14", label: "Happy clients" },
+    { value: "3", label: "Continents reached" },
   ],
 
   socials: [
@@ -58,7 +58,7 @@ export const profile = {
       ],
     },
     {
-      title: "الأدوات ومهارات العمل",
+      title: "Tools & craft",
       items: ["Git", "Docker", "Vercel", "Figma", "Testing", "CI/CD"],
     },
   ],
@@ -66,24 +66,24 @@ export const profile = {
   experience: [
     {
       period: "2023 — Present",
-      role: "مطوّر ويب شامل أول",
+      role: "Senior Full-Stack Developer",
       company: "Freelance",
       description:
-        "أتعاون مع الشركات الناشئة والاستوديوهات لتصميم تطبيقات ويب جاهزة للإنتاج وتطويرها. أقود المشاريع من أول فكرة حتى الإطلاق، مع التركيز على الأداء وسهولة الصيانة.",
+        "Partnering with startups and studios to design and build production web apps. Leading projects from first sketch to launch, with a focus on performance and maintainability.",
     },
     {
       period: "2021 — 2023",
-      role: "مطوّر واجهات أمامية",
+      role: "Frontend Developer",
       company: "Studio North",
       description:
-        "طوّرت أنظمة تصميم ولوحات تحكم يستخدمها آلاف الأشخاص يوميًا. خفّضت زمن تحميل الصفحات إلى النصف وساهمت في توسيع فريق الواجهات الأمامية.",
+        "Built design systems and customer-facing dashboards used by thousands of people every day. Cut page load times in half and helped grow the frontend team.",
     },
     {
       period: "2019 — 2021",
-      role: "مطوّر مبتدئ",
+      role: "Junior Developer",
       company: "Local Agency",
       description:
-        "بدأت بتطوير صفحات الهبوط والأدوات الداخلية، ثم انتقلت إلى بناء المنتجات كاملةً. تعلّمت إنجاز العمل بسرعة دون التفريط بالجودة.",
+        "Started with landing pages and internal tools, then moved into full product work. Learned to ship quickly without sacrificing quality.",
     },
   ],
 };

@@ -42,8 +42,8 @@ export default function Home() {
                 className="animate-fade-up mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl"
                 style={{ animationDelay: "80ms" }}
               >
-                مرحبًا، أنا {profile.name}. أُصمّم{" "}
-                <span className="text-gradient">تجارب رقمية للويب.</span>
+                Hi, I&apos;m {profile.name}. I build{" "}
+                <span className="text-gradient">things for the web.</span>
               </h1>
 
               <p
@@ -61,15 +61,15 @@ export default function Home() {
                   href="#work"
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
                 >
-                  استعرض أعمالي
-                  <ArrowRight className="size-4 scale-x-[-1] transition group-hover:-translate-x-0.5" />
+                  View my work
+                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
                 </a>
                 <a
                   href={`mailto:${profile.email}`}
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/50 px-5 py-3 text-sm font-medium transition hover:border-accent/60 hover:bg-surface"
                 >
                   <Mail className="size-4 text-muted" />
-                  تواصل معي
+                  Get in touch
                 </a>
               </div>
 
@@ -78,7 +78,7 @@ export default function Home() {
                 style={{ animationDelay: "320ms" }}
               >
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                  تابعني
+                  Find me
                 </span>
                 <div className="flex items-center gap-2">
                   {profile.socials.map((social) => {
@@ -176,7 +176,7 @@ export default function Home() {
               <div className="animate-float absolute -bottom-5 -left-3 flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xl sm:-left-6">
                 <Sparkle className="size-4 text-accent" />
                 <span className="text-xs font-medium">
-                  {profile.stats[0].value} سنوات من الخبرة
+                  {profile.stats[0].value} years of craft
                 </span>
               </div>
             </div>
@@ -201,15 +201,15 @@ export default function Home() {
         <section id="work" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
-              eyebrow="أعمال مختارة"
-              title="مشاريع أعتز بها"
-              description="مجموعة من أعمال العملاء والمنتجات والتجارب. لكل مشروع أدناه صفحة خاصة تحكي قصته."
+              eyebrow="Selected work"
+              title="Projects I'm proud of"
+              description="A mix of client work, products and experiments. Every project below has a dedicated page with the story behind it."
             />
             <a
               href={`mailto:${profile.email}?subject=Project%20enquiry`}
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-muted transition hover:text-ink"
             >
-              هل لديك مشروع في بالك؟
+              Have a project in mind?
               <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -224,8 +224,8 @@ export default function Home() {
           <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <SectionHeading
-                eyebrow="نبذة عني"
-                title="فضولي بطبعي، ودقيق في عملي."
+                eyebrow="About me"
+                title="Curious by default, careful by habit."
               />
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
                 {profile.about.map((paragraph) => (
@@ -235,20 +235,20 @@ export default function Home() {
 
               <div className="mt-8 rounded-2xl border border-line bg-surface/60 p-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                  أعمل حاليًا على
+                  Right now
                 </p>
                 <ul className="mt-3 space-y-2 text-sm text-muted">
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    تطوير منتجات جديدة باستخدام Next.js وTypeScript
+                    Building new products with Next.js and TypeScript
                   </li>
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    استكشاف أدوات الذكاء الاصطناعي وأنظمة استرجاع المعلومات
+                    Exploring AI tooling and retrieval systems
                   </li>
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    متاح للعمل الحر والوظائف بدوام كامل
+                    Open to freelance and full-time roles
                   </li>
                 </ul>
               </div>
@@ -256,7 +256,7 @@ export default function Home() {
 
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                الأدوات والتقنيات
+                Tools of the trade
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {profile.skillGroups.map((group, index) => (
@@ -284,20 +284,20 @@ export default function Home() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-surface/60 p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    أقرأ حاليًا
+                    Currently reading
                   </p>
                   <p className="mt-2 text-sm font-medium">
-                    تصميم الأشياء اليومية
+                    The Design of Everyday Things
                   </p>
                   <p className="mt-1 text-xs text-muted">Don Norman</p>
                 </div>
                 <div className="rounded-2xl border border-line bg-surface/60 p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    مقيم في
+                    Based in
                   </p>
                   <p className="mt-2 text-sm font-medium">{profile.location}</p>
                   <p className="mt-1 text-xs text-muted">
-                    أعمل مع فرق من أي مكان
+                    Working with teams anywhere
                   </p>
                 </div>
               </div>
@@ -308,18 +308,18 @@ export default function Home() {
         {/* ── Experience ─────────────────────────────────────── */}
         <section id="experience" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading
-            eyebrow="الخبرة"
-            title="محطات من مسيرتي"
-            description="ملخص سريع لمسيرتي المهنية، أما التفاصيل فتحلو حكايتها على فنجان قهوة."
+            eyebrow="Experience"
+            title="Where I've been"
+            description="A short version of the journey. The full story usually comes out over coffee."
           />
 
-          <div className="mt-10 border-r border-line">
+          <div className="mt-10 border-l border-line">
             {profile.experience.map((job) => (
               <div
                 key={`${job.company}-${job.period}`}
-                className="relative grid gap-3 pb-10 pr-6 last:pb-0 sm:grid-cols-[170px_1fr] sm:gap-8 sm:pr-8"
+                className="relative grid gap-3 pb-10 pl-6 last:pb-0 sm:grid-cols-[170px_1fr] sm:gap-8 sm:pl-8"
               >
-                <span className="absolute -right-[5px] top-1.5 size-2.5 rounded-full border-2 border-bg bg-accent" />
+                <span className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border-2 border-bg bg-accent" />
                 <p className="font-mono text-xs text-muted">{job.period}</p>
                 <div>
                   <h3 className="font-display text-lg font-semibold tracking-tight">
@@ -344,14 +344,15 @@ export default function Home() {
             <div className="relative max-w-2xl">
               <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 <span className="inline-block size-1.5 rounded-full bg-accent" />
-                تواصل
+                Contact
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                لنبنِ شيئًا يستحق الاستخدام.
+                Let&apos;s build something worth using.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                أنا متاح حاليًا للمشاريع المستقلة والوظائف بدوام كامل. أخبرني عن
-                مشروعك، وسأرد عليك خلال يوم أو يومين.
+                I&apos;m currently open to freelance projects and full-time roles.
+                Tell me what you&apos;re working on and I&apos;ll get back to you
+                within a day or two.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -360,7 +361,7 @@ export default function Home() {
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
                 >
                   <Mail className="size-4" />
-                  راسلني
+                  Say hello
                   <ArrowUpRight className="size-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <CopyEmail email={profile.email} />
@@ -383,8 +384,8 @@ export default function Home() {
             </div>
 
             <p className="relative mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              {projects.length} مشاريع · {profile.stats[0].value} سنوات ·
-              خطوةً بخطوة
+              {projects.length} projects · {profile.stats[0].value} years · one
+              coffee at a time
             </p>
           </div>
         </section>

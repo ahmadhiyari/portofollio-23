@@ -23,8 +23,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t===
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ar"
-      dir="rtl"
+      lang="en"
       className="dark h-full antialiased"
       suppressHydrationWarning
     >

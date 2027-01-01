@@ -28,7 +28,7 @@ export function ProjectCard({
         <span className="absolute inset-0 flex items-center justify-center text-6xl drop-shadow-lg transition duration-500 group-hover:scale-110">
           {project.emoji}
         </span>
-        <span className="absolute left-4 top-4 flex size-9 items-center justify-center rounded-full bg-black/20 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+        <span className="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-black/20 text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
           <ArrowUpRight className="size-4" />
         </span>
       </div>

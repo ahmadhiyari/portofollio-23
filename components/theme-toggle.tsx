@@ -18,7 +18,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label="تبديل سمة الألوان"
+      aria-label="Toggle color theme"
       className="flex size-9 items-center justify-center rounded-full border border-line bg-surface/60 text-muted transition hover:border-accent/60 hover:text-ink"
     >
       <Sun className="hidden size-4 dark:block" />

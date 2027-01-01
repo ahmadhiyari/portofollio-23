@@ -13,7 +13,7 @@ export function Footer() {
           <div>
             <p className="text-sm font-medium">{profile.name}</p>
             <p className="text-xs text-muted">
-              © 2026 · صُنع باستخدام Next.js
+              © 2026 · Built with Next.js
             </p>
           </div>
         </div>
@@ -32,10 +32,10 @@ export function Footer() {
             </a>
           ))}
           <Link href="/#contact" className="transition hover:text-ink">
-            تواصل
+            Contact
           </Link>
           <a href="#" className="transition hover:text-ink">
-            العودة إلى الأعلى ↑
+            Back to top ↑
           </a>
         </div>
       </div>
