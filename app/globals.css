@@ -47,6 +47,11 @@
     scroll-padding-top: 5rem;
   }
 
+  html[lang="ar"] .locale-en,
+  html[lang="en"] .locale-ar {
+    display: none;
+  }
+
   body {
     background-color: var(--bg);
     background-image:

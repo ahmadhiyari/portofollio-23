@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { BilingualText } from "@/components/bilingual-text";
 import { ArrowUpRight } from "@/components/icons";
 
 export function Footer() {
@@ -8,12 +9,17 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <span className="flex size-9 items-center justify-center rounded-xl bg-accent font-display text-sm font-bold text-accent-ink">
-            {profile.initials}
+            <BilingualText
+              en={profile.initials}
+              ar={profile.arabic.initials}
+            />
           </span>
           <div>
-            <p className="text-sm font-medium">{profile.name}</p>
+            <p className="text-sm font-medium">
+              <BilingualText en={profile.name} ar={profile.arabic.name} />
+            </p>
             <p className="text-xs text-muted">
-              © 2026 · Built with Next.js
+              © 2026 · <BilingualText en="Built with Next.js" ar="صُنع باستخدام Next.js" />
             </p>
           </div>
         </div>
@@ -32,10 +38,10 @@ export function Footer() {
             </a>
           ))}
           <Link href="/#contact" className="transition hover:text-ink">
-            Contact
+            <BilingualText en="Contact" ar="تواصل" />
           </Link>
           <a href="#" className="transition hover:text-ink">
-            Back to top ↑
+            <BilingualText en="Back to top ↑" ar="العودة إلى الأعلى ↑" />
           </a>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { ArrowUpRight } from "@/components/icons";
+import { BilingualText } from "@/components/bilingual-text";
 
 export function ProjectCard({
   project,
@@ -23,7 +24,8 @@ export function ProjectCard({
           aria-hidden="true"
           className="absolute bottom-3 left-4 select-none font-mono text-[11px] uppercase tracking-[0.2em] text-white/70"
         >
-          {String(index + 1).padStart(2, "0")} / {project.category}
+          {String(index + 1).padStart(2, "0")} /{" "}
+          <BilingualText en={project.category} ar={project.arabic.category} />
         </span>
         <span className="absolute inset-0 flex items-center justify-center text-6xl drop-shadow-lg transition duration-500 group-hover:scale-110">
           {project.emoji}
@@ -43,7 +45,7 @@ export function ProjectCard({
           </span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          {project.tagline}
+          <BilingualText en={project.tagline} ar={project.arabic.tagline} />
         </p>
         <div className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.slice(0, 4).map((tech) => (
