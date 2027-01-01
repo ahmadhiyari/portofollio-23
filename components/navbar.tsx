@@ -3,14 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { BilingualText } from "@/components/bilingual-text";
+import { LanguageToggle } from "@/components/language-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowUpRight } from "@/components/icons";
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#work", en: "Work", ar: "الأعمال" },
+  { href: "/#about", en: "About", ar: "نبذة عني" },
+  { href: "/#experience", en: "Experience", ar: "الخبرة" },
+  { href: "/#contact", en: "Contact", ar: "تواصل" },
 ];
 
 export function Navbar() {
@@ -19,7 +21,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
       <nav
-        aria-label="Main navigation"
+        aria-label="Main navigation / التنقل الرئيسي"
         className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
       >
         <Link
@@ -28,12 +30,15 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <span className="flex size-9 items-center justify-center rounded-xl bg-accent font-display text-sm font-bold text-accent-ink transition group-hover:rotate-6">
-            {profile.initials}
+            <BilingualText
+              en={profile.initials}
+              ar={profile.arabic.initials}
+            />
           </span>
           <span className="hidden text-sm font-medium tracking-tight sm:block">
-            {profile.name}
+            <BilingualText en={profile.name} ar={profile.arabic.name} />
             <span className="block text-[11px] font-normal text-muted">
-              {profile.role}
+              <BilingualText en={profile.role} ar={profile.arabic.role} />
             </span>
           </span>
         </Link>
@@ -45,23 +50,24 @@ export function Navbar() {
               href={link.href}
               className="rounded-full px-4 py-2 text-sm text-muted transition hover:bg-surface hover:text-ink"
             >
-              {link.label}
+              <BilingualText en={link.en} ar={link.ar} />
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
           <a
             href={`mailto:${profile.email}`}
             className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:bg-accent hover:text-accent-ink sm:flex"
           >
-            Let&apos;s talk
+            <BilingualText en="Let's talk" ar="لنتحدث" />
             <ArrowUpRight className="size-3.5" />
           </a>
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label="Toggle menu / فتح أو إغلاق القائمة"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
             className="flex size-9 items-center justify-center rounded-full border border-line text-ink md:hidden"
@@ -91,7 +97,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-3 py-3 text-sm text-muted transition hover:bg-surface hover:text-ink"
               >
-                {link.label}
+                <BilingualText en={link.en} ar={link.ar} />
               </a>
             ))}
             <a
@@ -99,7 +105,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="mt-2 flex items-center justify-between rounded-xl bg-accent px-3 py-3 text-sm font-medium text-accent-ink"
             >
-              Let&apos;s talk
+              <BilingualText en="Let's talk" ar="لنتحدث" />
               <ArrowUpRight className="size-4" />
             </a>
           </div>

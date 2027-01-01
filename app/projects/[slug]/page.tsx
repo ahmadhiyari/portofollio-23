@@ -6,6 +6,7 @@ import { profile } from "@/data/profile";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CopyEmail } from "@/components/copy-email";
+import { BilingualText } from "@/components/bilingual-text";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,15 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
 
   if (!project) {
-    return { title: "Project not found" };
+    return { title: "المشروع غير موجود" };
   }
 
   return {
     title: project.title,
-    description: project.tagline,
+    description: project.arabic.tagline,
     openGraph: {
       title: project.title,
-      description: project.tagline,
+      description: project.arabic.tagline,
     },
   };
 }
@@ -64,24 +65,32 @@ export default async function ProjectPage({ params }: Props) {
             className="group inline-flex items-center gap-2 text-sm text-muted transition hover:text-ink"
           >
             <ArrowLeft className="size-4 transition group-hover:-translate-x-0.5" />
-            All projects
+            <BilingualText en="All projects" ar="جميع المشاريع" />
           </Link>
 
           <header className="mt-8">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
               <span className="rounded-full border border-line bg-surface/60 px-3 py-1 text-accent">
-                {project.category}
+                <BilingualText
+                  en={project.category}
+                  ar={project.arabic.category}
+                />
               </span>
               <span>{project.year}</span>
               <span aria-hidden="true">·</span>
-              <span>{project.role}</span>
+              <span>
+                <BilingualText en={project.role} ar={project.arabic.role} />
+              </span>
             </div>
 
             <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
               {project.title}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              {project.tagline}
+              <BilingualText
+                en={project.tagline}
+                ar={project.arabic.tagline}
+              />
             </p>
 
             {project.links?.length ? (
@@ -98,7 +107,10 @@ export default async function ProjectPage({ params }: Props) {
                         : "inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-5 py-2.5 text-sm font-medium transition hover:border-accent/60"
                     }
                   >
-                    {link.label}
+                    <BilingualText
+                      en={link.label}
+                      ar={project.arabic.linkLabels[index]}
+                    />
                     <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 ))}
@@ -127,17 +139,20 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-12 grid gap-12 lg:grid-cols-[1.5fr_0.8fr]">
             <div>
               <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                Overview
+                <BilingualText en="Overview" ar="نظرة عامة" />
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-                {project.description}
+                <BilingualText
+                  en={project.description}
+                  ar={project.arabic.description}
+                />
               </p>
 
               <h2 className="mt-10 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                What I built
+                <BilingualText en="What I built" ar="ما أنجزته" />
               </h2>
               <ul className="mt-4 space-y-3">
-                {project.highlights.map((highlight) => (
+                {project.highlights.map((highlight, index) => (
                   <li
                     key={highlight}
                     className="flex gap-3 rounded-2xl border border-line bg-surface/50 p-4 text-sm leading-relaxed text-muted"
@@ -145,7 +160,10 @@ export default async function ProjectPage({ params }: Props) {
                     <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
                       <Check className="size-3" />
                     </span>
-                    {highlight}
+                    <BilingualText
+                      en={highlight}
+                      ar={project.arabic.highlights[index]}
+                    />
                   </li>
                 ))}
               </ul>
@@ -156,25 +174,35 @@ export default async function ProjectPage({ params }: Props) {
                 <dl className="space-y-5">
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                      Role
+                      <BilingualText en="Role" ar="الدور" />
                     </dt>
-                    <dd className="mt-1 text-sm">{project.role}</dd>
+                    <dd className="mt-1 text-sm">
+                      <BilingualText
+                        en={project.role}
+                        ar={project.arabic.role}
+                      />
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                      Year
+                      <BilingualText en="Year" ar="السنة" />
                     </dt>
                     <dd className="mt-1 text-sm">{project.year}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                      Category
+                      <BilingualText en="Category" ar="التصنيف" />
                     </dt>
-                    <dd className="mt-1 text-sm">{project.category}</dd>
+                    <dd className="mt-1 text-sm">
+                      <BilingualText
+                        en={project.category}
+                        ar={project.arabic.category}
+                      />
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                      Stack
+                      <BilingualText en="Stack" ar="التقنيات" />
                     </dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">
                       {project.stack.map((tech) => (
@@ -190,17 +218,20 @@ export default async function ProjectPage({ params }: Props) {
                 </dl>
 
                 <a
-                  href={`mailto:${profile.email}?subject=${encodeURIComponent(`Question about ${project.title}`)}`}
+                  href={`mailto:${profile.email}`}
                   className="mt-6 flex items-center justify-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-medium transition hover:border-accent/60 hover:bg-surface"
                 >
                   <Mail className="size-4" />
-                  Ask about this project
+                  <BilingualText
+                    en="Ask about this project"
+                    ar="استفسر عن هذا المشروع"
+                  />
                 </a>
               </div>
 
               <div className="mt-4 rounded-2xl border border-line bg-surface/60 p-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  More work
+                  <BilingualText en="More work" ar="مشاريع أخرى" />
                 </p>
                 <div className="mt-3 flex flex-col gap-3">
                   {projects
@@ -226,7 +257,7 @@ export default async function ProjectPage({ params }: Props) {
 
           {/* Prev / next */}
           <nav
-            aria-label="Project navigation"
+            aria-label="Project navigation / التنقل بين المشاريع"
             className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
           >
             <Link
@@ -235,7 +266,7 @@ export default async function ProjectPage({ params }: Props) {
             >
               <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                 <ArrowLeft className="size-3.5 transition group-hover:-translate-x-0.5" />
-                Previous
+                <BilingualText en="Previous" ar="السابق" />
               </span>
               <span className="mt-2 block text-sm font-medium">
                 {previousProject.title}
@@ -246,7 +277,7 @@ export default async function ProjectPage({ params }: Props) {
               className="group rounded-2xl border border-line bg-surface/40 p-5 text-right transition hover:border-accent/50"
             >
               <span className="flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                Next
+                <BilingualText en="Next" ar="التالي" />
                 <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
               </span>
               <span className="mt-2 block text-sm font-medium">
@@ -258,10 +289,13 @@ export default async function ProjectPage({ params }: Props) {
           {/* CTA */}
           <div className="mt-14 rounded-3xl border border-line bg-surface/60 p-8 text-center">
             <p className="font-display text-2xl font-semibold tracking-tight">
-              Like what you see?
+              <BilingualText en="Like what you see?" ar="أعجبك ما رأيت؟" />
             </p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-              I&apos;m always up for a good problem. Tell me about yours.
+              <BilingualText
+                en="I'm always up for a good problem. Tell me about yours."
+                ar="أحب مواجهة التحديات. أخبرني عن مشروعك."
+              />
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
@@ -269,7 +303,7 @@ export default async function ProjectPage({ params }: Props) {
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition hover:brightness-110"
               >
                 <Mail className="size-4" />
-                Get in touch
+                <BilingualText en="Get in touch" ar="تواصل معي" />
               </a>
               <CopyEmail email={profile.email} />
             </div>

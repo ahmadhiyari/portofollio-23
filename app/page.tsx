@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { ProjectGrid } from "@/components/project-grid";
 import { SectionHeading } from "@/components/section-heading";
 import { CopyEmail } from "@/components/copy-email";
+import { BilingualText } from "@/components/bilingual-text";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -35,22 +36,31 @@ export default function Home() {
                 style={{ animationDelay: "0ms" }}
               >
                 <span className="animate-ring inline-block size-1.5 rounded-full bg-emerald-400" />
-                {profile.availability}
+                <BilingualText
+                  en={profile.availability}
+                  ar={profile.arabic.availability}
+                />
               </div>
 
               <h1
                 className="animate-fade-up mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl"
                 style={{ animationDelay: "80ms" }}
               >
-                Hi, I&apos;m {profile.name}. I build{" "}
-                <span className="text-gradient">things for the web.</span>
+                <span className="locale-en">
+                  Hi, I&apos;m {profile.name}. I build{" "}
+                  <span className="text-gradient">things for the web.</span>
+                </span>
+                <span className="locale-ar">
+                  مرحبًا، أنا {profile.arabic.name}. أُطوّر{" "}
+                  <span className="text-gradient">تجارب رقمية للويب.</span>
+                </span>
               </h1>
 
               <p
                 className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
                 style={{ animationDelay: "160ms" }}
               >
-                {profile.intro}
+                <BilingualText en={profile.intro} ar={profile.arabic.intro} />
               </p>
 
               <div
@@ -61,7 +71,7 @@ export default function Home() {
                   href="#work"
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
                 >
-                  View my work
+                  <BilingualText en="View my work" ar="استعرض أعمالي" />
                   <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
                 </a>
                 <a
@@ -69,7 +79,7 @@ export default function Home() {
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/50 px-5 py-3 text-sm font-medium transition hover:border-accent/60 hover:bg-surface"
                 >
                   <Mail className="size-4 text-muted" />
-                  Get in touch
+                  <BilingualText en="Get in touch" ar="تواصل معي" />
                 </a>
               </div>
 
@@ -78,7 +88,7 @@ export default function Home() {
                 style={{ animationDelay: "320ms" }}
               >
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                  Find me
+                  <BilingualText en="Find me" ar="تابعني" />
                 </span>
                 <div className="flex items-center gap-2">
                   {profile.socials.map((social) => {
@@ -127,7 +137,12 @@ export default function Home() {
                     <span className="text-accent">name</span>
                     <span className="text-muted">: </span>
                     <span className="text-emerald-500 dark:text-emerald-300">
-                      &quot;{profile.name}&quot;
+                      &quot;
+                      <BilingualText
+                        en={profile.name}
+                        ar={profile.arabic.name}
+                      />
+                      &quot;
                     </span>
                     <span className="text-muted">,</span>
                     {"\n"}
@@ -135,7 +150,12 @@ export default function Home() {
                     <span className="text-accent">role</span>
                     <span className="text-muted">: </span>
                     <span className="text-emerald-500 dark:text-emerald-300">
-                      &quot;{profile.role}&quot;
+                      &quot;
+                      <BilingualText
+                        en={profile.role}
+                        ar={profile.arabic.role}
+                      />
+                      &quot;
                     </span>
                     <span className="text-muted">,</span>
                     {"\n"}
@@ -167,7 +187,10 @@ export default function Home() {
                 <div className="flex items-center justify-between border-t border-line px-5 py-3 text-[11px] text-muted">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-1.5 rounded-full bg-emerald-400" />
-                    {profile.location}
+                    <BilingualText
+                      en={profile.location}
+                      ar={profile.arabic.location}
+                    />
                   </span>
                   <span className="font-mono">v2026</span>
                 </div>
@@ -176,7 +199,10 @@ export default function Home() {
               <div className="animate-float absolute -bottom-5 -left-3 flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xl sm:-left-6">
                 <Sparkle className="size-4 text-accent" />
                 <span className="text-xs font-medium">
-                  {profile.stats[0].value} years of craft
+                  <BilingualText
+                    en={`${profile.stats[0].value} years of craft`}
+                    ar={`${profile.stats[0].value} سنوات من الخبرة`}
+                  />
                 </span>
               </div>
             </div>
@@ -185,9 +211,14 @@ export default function Home() {
           {/* Stats */}
           <div className="relative border-t border-line bg-surface/30">
             <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 divide-line px-5 sm:grid-cols-4 sm:divide-x sm:px-8">
-              {profile.stats.map((stat) => (
+              {profile.stats.map((stat, index) => (
                 <div key={stat.label} className="px-1 py-6 sm:px-6">
-                  <dt className="order-2 mt-1 text-xs text-muted">{stat.label}</dt>
+                  <dt className="order-2 mt-1 text-xs text-muted">
+                    <BilingualText
+                      en={stat.label}
+                      ar={profile.arabic.statsLabels[index]}
+                    />
+                  </dt>
                   <dd className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
                     {stat.value}
                   </dd>
@@ -202,14 +233,20 @@ export default function Home() {
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Selected work"
+              eyebrowAr="أعمال مختارة"
               title="Projects I'm proud of"
+              titleAr="مشاريع أعتز بها"
               description="A mix of client work, products and experiments. Every project below has a dedicated page with the story behind it."
+              descriptionAr="مجموعة من أعمال العملاء والمنتجات والتجارب. لكل مشروع أدناه صفحة خاصة تحكي قصته."
             />
             <a
-              href={`mailto:${profile.email}?subject=Project%20enquiry`}
+              href={`mailto:${profile.email}`}
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-muted transition hover:text-ink"
             >
-              Have a project in mind?
+              <BilingualText
+                en="Have a project in mind?"
+                ar="هل لديك مشروع في بالك؟"
+              />
               <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -225,30 +262,46 @@ export default function Home() {
             <div>
               <SectionHeading
                 eyebrow="About me"
+                eyebrowAr="نبذة عني"
                 title="Curious by default, careful by habit."
+                titleAr="فضولي بطبعي، ودقيق في عملي."
               />
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
-                {profile.about.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                {profile.about.map((paragraph, index) => (
+                  <p key={paragraph}>
+                    <BilingualText
+                      en={paragraph}
+                      ar={profile.arabic.about[index]}
+                    />
+                  </p>
                 ))}
               </div>
 
               <div className="mt-8 rounded-2xl border border-line bg-surface/60 p-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                  Right now
+                  <BilingualText en="Right now" ar="أعمل حاليًا على" />
                 </p>
                 <ul className="mt-3 space-y-2 text-sm text-muted">
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    Building new products with Next.js and TypeScript
+                    <BilingualText
+                      en="Building new products with Next.js and TypeScript"
+                      ar="تطوير منتجات جديدة باستخدام Next.js وTypeScript"
+                    />
                   </li>
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    Exploring AI tooling and retrieval systems
+                    <BilingualText
+                      en="Exploring AI tooling and retrieval systems"
+                      ar="استكشاف أدوات الذكاء الاصطناعي وأنظمة استرجاع المعلومات"
+                    />
                   </li>
                   <li className="flex gap-2">
                     <span className="text-accent">▸</span>
-                    Open to freelance and full-time roles
+                    <BilingualText
+                      en="Open to freelance and full-time roles"
+                      ar="متاح للعمل الحر والوظائف بدوام كامل"
+                    />
                   </li>
                 </ul>
               </div>
@@ -256,7 +309,10 @@ export default function Home() {
 
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-                Tools of the trade
+                <BilingualText
+                  en="Tools of the trade"
+                  ar="الأدوات والتقنيات"
+                />
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {profile.skillGroups.map((group, index) => (
@@ -266,7 +322,12 @@ export default function Home() {
                       index === 2 ? "sm:col-span-2" : ""
                     }`}
                   >
-                    <h3 className="text-sm font-semibold">{group.title}</h3>
+                    <h3 className="text-sm font-semibold">
+                      <BilingualText
+                        en={group.title}
+                        ar={profile.arabic.skillGroupTitles[index]}
+                      />
+                    </h3>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {group.items.map((item) => (
                         <span
@@ -284,20 +345,34 @@ export default function Home() {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-surface/60 p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    Currently reading
+                    <BilingualText
+                      en="Currently reading"
+                      ar="أقرأ حاليًا"
+                    />
                   </p>
                   <p className="mt-2 text-sm font-medium">
-                    The Design of Everyday Things
+                    <BilingualText
+                      en="The Design of Everyday Things"
+                      ar="تصميم الأشياء اليومية"
+                    />
                   </p>
                   <p className="mt-1 text-xs text-muted">Don Norman</p>
                 </div>
                 <div className="rounded-2xl border border-line bg-surface/60 p-5">
                   <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-                    Based in
+                    <BilingualText en="Based in" ar="مقيم في" />
                   </p>
-                  <p className="mt-2 text-sm font-medium">{profile.location}</p>
+                  <p className="mt-2 text-sm font-medium">
+                    <BilingualText
+                      en={profile.location}
+                      ar={profile.arabic.location}
+                    />
+                  </p>
                   <p className="mt-1 text-xs text-muted">
-                    Working with teams anywhere
+                    <BilingualText
+                      en="Working with teams anywhere"
+                      ar="أعمل مع فرق من أي مكان"
+                    />
                   </p>
                 </div>
               </div>
@@ -309,12 +384,15 @@ export default function Home() {
         <section id="experience" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24">
           <SectionHeading
             eyebrow="Experience"
+            eyebrowAr="الخبرة"
             title="Where I've been"
+            titleAr="محطات من مسيرتي"
             description="A short version of the journey. The full story usually comes out over coffee."
+            descriptionAr="ملخص سريع لمسيرتي المهنية، أما التفاصيل فتحلو حكايتها على فنجان قهوة."
           />
 
           <div className="mt-10 border-l border-line">
-            {profile.experience.map((job) => (
+            {profile.experience.map((job, index) => (
               <div
                 key={`${job.company}-${job.period}`}
                 className="relative grid gap-3 pb-10 pl-6 last:pb-0 sm:grid-cols-[170px_1fr] sm:gap-8 sm:pl-8"
@@ -323,11 +401,17 @@ export default function Home() {
                 <p className="font-mono text-xs text-muted">{job.period}</p>
                 <div>
                   <h3 className="font-display text-lg font-semibold tracking-tight">
-                    {job.role}
+                    <BilingualText
+                      en={job.role}
+                      ar={profile.arabic.experience[index].role}
+                    />
                   </h3>
                   <p className="mt-0.5 text-sm text-accent">{job.company}</p>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                    {job.description}
+                    <BilingualText
+                      en={job.description}
+                      ar={profile.arabic.experience[index].description}
+                    />
                   </p>
                 </div>
               </div>
@@ -344,15 +428,19 @@ export default function Home() {
             <div className="relative max-w-2xl">
               <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 <span className="inline-block size-1.5 rounded-full bg-accent" />
-                Contact
+                <BilingualText en="Contact" ar="تواصل" />
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                Let&apos;s build something worth using.
+                <BilingualText
+                  en="Let's build something worth using."
+                  ar="لنبنِ شيئًا يستحق الاستخدام."
+                />
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                I&apos;m currently open to freelance projects and full-time roles.
-                Tell me what you&apos;re working on and I&apos;ll get back to you
-                within a day or two.
+                <BilingualText
+                  en="I'm currently open to freelance projects and full-time roles. Tell me what you're working on and I'll get back to you within a day or two."
+                  ar="أنا متاح حاليًا للمشاريع المستقلة والوظائف بدوام كامل. أخبرني عن مشروعك، وسأرد عليك خلال يوم أو يومين."
+                />
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -361,7 +449,7 @@ export default function Home() {
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
                 >
                   <Mail className="size-4" />
-                  Say hello
+                  <BilingualText en="Say hello" ar="راسلني" />
                   <ArrowUpRight className="size-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
                 <CopyEmail email={profile.email} />
@@ -384,8 +472,10 @@ export default function Home() {
             </div>
 
             <p className="relative mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              {projects.length} projects · {profile.stats[0].value} years · one
-              coffee at a time
+              <BilingualText
+                en={`${projects.length} projects · ${profile.stats[0].value} years · one coffee at a time`}
+                ar={`${projects.length} مشاريع · ${profile.stats[0].value} سنوات · خطوةً بخطوة`}
+              />
             </p>
           </div>
         </section>
