@@ -9,7 +9,7 @@ export const profile = {
   role: "Full-Stack Developer",
   headline: "I build fast, thoughtful products for the web.",
   location: "Remote · Available worldwide",
-  email: "ahmed@example.com",
+  email: "ahmadhiyari350@gmail.com",
   availability: "Open to new opportunities",
   resumeUrl: "/resume.pdf",
 
@@ -29,7 +29,7 @@ export const profile = {
   ],
 
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username" },
+    { label: "GitHub", href: "https://github.com/ahmadhiyari" },
     { label: "LinkedIn", href: "https://linkedin.com/in/your-username" },
     { label: "X / Twitter", href: "https://x.com/your-username" },
   ],
