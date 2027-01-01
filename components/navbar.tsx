@@ -9,10 +9,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { ArrowUpRight } from "@/components/icons";
 
 const links = [
-  { href: "/#work", en: "Work", ar: "الأعمال" },
-  { href: "/#about", en: "About", ar: "نبذة عني" },
-  { href: "/#experience", en: "Experience", ar: "الخبرة" },
-  { href: "/#contact", en: "Contact", ar: "تواصل" },
+  { href: "/work", en: "Work", ar: "الأعمال" },
+  { href: "/about", en: "About", ar: "نبذة عني" },
+  { href: "/experience", en: "Experience", ar: "الخبرة" },
+  { href: "/contact", en: "Contact", ar: "تواصل" },
 ];
 
 export function Navbar() {
@@ -45,26 +45,26 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-full px-4 py-2 text-sm text-muted transition hover:bg-surface hover:text-ink"
             >
               <BilingualText en={link.en} ar={link.ar} />
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <a
-            href={`mailto:${profile.email}`}
+          <Link
+            href="/contact"
             className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:bg-accent hover:text-accent-ink sm:flex"
           >
             <BilingualText en="Let's talk" ar="لنتحدث" />
             <ArrowUpRight className="size-3.5" />
-          </a>
+          </Link>
           <button
             type="button"
             aria-label="Toggle menu / فتح أو إغلاق القائمة"
@@ -91,23 +91,23 @@ export function Navbar() {
         <div className="border-t border-line bg-bg px-5 py-4 md:hidden">
           <div className="flex flex-col">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-3 py-3 text-sm text-muted transition hover:bg-surface hover:text-ink"
               >
                 <BilingualText en={link.en} ar={link.ar} />
-              </a>
+              </Link>
             ))}
-            <a
-              href={`mailto:${profile.email}`}
+            <Link
+              href="/contact"
               onClick={() => setOpen(false)}
               className="mt-2 flex items-center justify-between rounded-xl bg-accent px-3 py-3 text-sm font-medium text-accent-ink"
             >
               <BilingualText en="Let's talk" ar="لنتحدث" />
               <ArrowUpRight className="size-4" />
-            </a>
+            </Link>
           </div>
         </div>
       ) : null}
